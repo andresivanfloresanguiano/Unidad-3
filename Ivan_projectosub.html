@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quinta de la Villa DGO | Cocina, Barra y Panel Admin</title>
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts: Playfair Display & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* Paleta negra y dorada con diseño moderno y accesible */
+    :root {
+      --qv-bg: #070709;
+      --qv-card: #121217;
+      --qv-card-alt: #181820;
+      --qv-gold: #d4af37;
+      --qv-gold-soft: #f0d675;
+      --qv-border: rgba(212, 175, 55, 0.28);
+      --qv-text: #f5f5f7;
+      --qv-muted: #a6abb8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--qv-bg);
+      color: var(--qv-text);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .qv-brand-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    main {
+      flex: 1 0 auto;
+    }
+
+    /* Barra superior */
+    .qv-navbar {
+      background-color: rgba(7, 7, 9, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--qv-border);
+    }
+
+    .qv-logo {
+      color: var(--qv-gold) !important;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      font-size: 1.05rem;
+    }
+
+    .qv-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--qv-gold), #9c7a16);
+      color: #070709;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Selector principal de vista */
+    .qv-view-pill {
+      background-color: var(--qv-card);
+      color: #e5e7eb;
+      border: 1px solid var(--qv-border);
+      border-radius: 10px;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .qv-view-pill.active {
+      background: linear-gradient(135deg, var(--qv-gold), #b58d1b);
+      color: #070709;
+      border-color: var(--qv-gold);
+    }
+
+    /* Inputs y botones */
+    .qv-input {
+      background-color: #0d0d12 !important;
+      border: 1px solid #2e2e3a !important;
+      color: var(--qv-text) !important;
+      border-radius: 10px;
+    }
+
+    .qv-input:focus {
+      border-color: var(--qv-gold) !important;
+      box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.16) !important;
+    }
+
+    .qv-input::placeholder {
+      color: #6f7685;
+    }
+
+    .btn-qv-gold {
+      background: linear-gradient(135deg, var(--qv-gold), #b58d1b);
+      color: #070709;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-qv-gold:hover {
+      background: linear-gradient(135deg, var(--qv-gold-soft), var(--qv-gold));
+      color: #070709;
+      transform: translateY(-1px);
+    }
+
+    .btn-qv-outline {
+      border: 1px solid var(--qv-gold);
+      color: var(--qv-gold);
+      background: transparent;
+      font-weight: 500;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-qv-outline:hover,
+    .btn-qv-outline.active {
+      background: var(--qv-gold);
+      color: #070709;
+      font-weight: 600;
+    }
+
+    .btn-qv-wa {
+      background: linear-gradient(135deg, #25d366, #169c48);
+      color: #ffffff !important;
+      font-weight: 600;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-qv-wa:hover {
+      background: linear-gradient(135deg, #2ee573, #1db954);
+      transform: translateY(-1px);
+    }
+
+    /* Hero / Banner */
+    .qv-hero {
+      background: linear-gradient(115deg, rgba(7,7,9,0.95) 0%, rgba(18,18,23,0.88) 55%, rgba(212,175,55,0.14) 100%),
+                  url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1500&q=80');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--qv-border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .qv-panel {
+      background-color: var(--qv-card);
+      border: 1px solid var(--qv-border);
+      border-radius: 14px;
+    }
+
+    .qv-metric {
+      background-color: var(--qv-card);
+      border: 1px solid var(--qv-border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      height: 100%;
+    }
+
+    .qv-prod-card {
+      background-color: var(--qv-card);
+      border: 1px solid #24242f;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .qv-prod-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--qv-gold);
+    }
+
+    .qv-prod-img {
+      height: 168px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .qv-price {
+      color: var(--qv-gold-soft);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .qv-muted {
+      color: var(--qv-muted);
+    }
+
+    .qv-chip {
+      background-color: var(--qv-card-alt);
+      color: #d1d5db;
+      border: 1px solid #2e2e3a;
+      border-radius: 999px;
+      padding: 0.16rem 0.55rem;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .qv-chip:hover {
+      border-color: var(--qv-gold);
+      color: var(--qv-gold);
+      background-color: rgba(212, 175, 55, 0.12);
+    }
+
+    .qv-mode-btn {
+      background-color: #0d0d12;
+      color: #e5e7eb;
+      border: 1px solid #2c2c38;
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .qv-mode-btn.active {
+      background: linear-gradient(135deg, var(--qv-gold), #b58d1b);
+      color: #070709;
+      border-color: var(--qv-gold);
+    }
+
+    .qv-sticky {
+      position: sticky;
+      top: 84px;
+    }
+
+    /* Ticket imprimible */
+    .qv-ticket-papel {
+      background-color: #ffffff;
+      color: #111115;
+      border-radius: 12px;
+      padding: 1.4rem;
+      max-width: 420px;
+      margin: 0 auto;
+      font-family: 'Courier New', Courier, monospace;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .qv-footer {
+      background-color: #050507;
+      border-top: 1px solid var(--qv-border);
+    }
+
+    .qv-toast-wrap {
+      position: fixed;
+      top: 76px;
+      right: 18px;
+      z-index: 1090;
+    }
+
+    /* Impresión limpia únicamente del ticket */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #qv-area-ticket,
+      #qv-area-ticket * {
+        visibility: visible;
+      }
+      #qv-area-ticket {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+      .qv-ticket-papel {
+        box-shadow: none !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast de aviso -->
+  <div class="qv-toast-wrap">
+    <div id="qvToast" class="toast align-items-center text-bg-dark border border-warning" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="fa-solid fa-circle-check text-warning"></i>
+          <span id="qvToastMsg">Listo</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de Navegación -->
+  <nav class="navbar navbar-expand-lg navbar-dark qv-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand qv-logo d-flex align-items-center gap-2" href="#top" onclick="cambiarVista('tienda', event)">
+        <span class="qv-logo-badge">QV</span>
+        <span>Quinta de la Villa DGO</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#qvNav" aria-controls="qvNav" aria-expanded="false" aria-label="Menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="qvNav">
+        <div class="d-flex flex-wrap gap-2 my-2 my-lg-0 mx-lg-auto" role="tablist" aria-label="Vistas principales">
+          <button type="button" id="tab-tienda" class="qv-view-pill active" onclick="cambiarVista('tienda', event)">
+            <i class="fa-solid fa-utensils me-1"></i>Tienda y Menú
+          </button>
+          <button type="button" id="tab-admin" class="qv-view-pill" onclick="cambiarVista('admin', event)">
+            <i class="fa-solid fa-chart-line me-1"></i>Panel Admin y Ticket
+          </button>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <a href="https://wa.me/526182360915" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-qv-wa px-3">
+            <i class="fa-brands fa-whatsapp me-1"></i>+52 618 236 0915
+          </a>
+          <button type="button" class="btn btn-sm btn-qv-outline px-3" onclick="cambiarVista('tienda', event); irACarrito();">
+            <i class="fa-solid fa-bag-shopping me-1"></i>
+            <span id="nav-cart-count">0</span> · <span id="nav-cart-total">$0.00 MXN</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- =========================================================
+         VISTA 1: TIENDA, MENÚ, CARRITO Y MODALIDADES DE SERVICIO
+         ========================================================= -->
+    <div id="vista-tienda" class="container my-4">
+      <div class="qv-hero mb-4">
+        <span class="badge bg-warning text-dark fw-semibold px-3 py-2 mb-2">DURANGO, DGO. · PRECIOS EN MXN</span>
+        <h1 class="display-6 fw-bold text-white mb-2">Quinta de la Villa <span class="text-warning">DGO</span></h1>
+        <p class="text-light small mb-3" style="max-width: 680px;">
+          Bebidas desde $38.00 MXN, entradas desde $65.00 MXN, hamburguesas desde $95.00 MXN, pizzas desde $130.00 MXN y cortes hasta $210.00 MXN.
+          Envío a domicilio con tarifa de $35.00 MXN o <strong>gratis desde $350.00 MXN</strong>.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-qv-gold px-4 py-2" onclick="irAMenu()">Explorar Menú</button>
+          <button type="button" class="btn btn-qv-outline px-4 py-2" onclick="cambiarVista('admin', event)">Abrir Panel Admin y Ticket</button>
+        </div>
+      </div>
+
+      <!-- Filtros y Búsqueda -->
+      <div id="seccion-menu" class="qv-panel p-3 p-md-4 mb-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-5">
+            <label for="buscar-platillo" class="form-label small qv-muted mb-1">Buscar platillo o bebida</label>
+            <div class="input-group">
+              <span class="input-group-text qv-input border-end-0 text-warning"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <input type="search" id="buscar-platillo" oninput="renderMenu()" class="form-control qv-input border-start-0" placeholder="Ej. Hamburguesa, Pizza, Ribeye, Agua..." />
+            </div>
+          </div>
+          <div class="col-md-7">
+            <label class="form-label small qv-muted mb-1 d-block">Categorías</label>
+            <div id="filtros-cat" class="d-flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Catálogo de Platillos -->
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 text-warning fw-bold mb-0">Menú del Día</h2>
+            <span class="small qv-muted" id="conteo-menu">Mostrando platillos</span>
+          </div>
+          <div id="aviso-sin-menu" class="alert alert-warning d-none small">
+            No se encontraron platillos con ese filtro.
+          </div>
+          <div id="grid-menu" class="row g-3"></div>
+        </div>
+
+        <!-- Columna Derecha: Modalidad de Servicio + Carrito -->
+        <div class="col-lg-4">
+          <div class="qv-sticky">
+            <!-- Modalidad de Servicio -->
+            <div class="qv-panel p-3 p-md-4 mb-3">
+              <h2 class="h6 text-warning fw-bold mb-3"><i class="fa-solid fa-concierge-bell me-1"></i>Modalidad de Servicio</h2>
+
+              <div class="d-flex gap-2 mb-3">
+                <button type="button" id="btn-srv-envio" class="qv-mode-btn active flex-fill" onclick="setServicio('envio')">
+                  <i class="fa-solid fa-motorcycle d-block mb-1"></i>Envío
+                </button>
+                <button type="button" id="btn-srv-recoger" class="qv-mode-btn flex-fill" onclick="setServicio('recoger')">
+                  <i class="fa-solid fa-store d-block mb-1"></i>Recoger
+                </button>
+                <button type="button" id="btn-srv-mesa" class="qv-mode-btn flex-fill" onclick="setServicio('mesa')">
+                  <i class="fa-solid fa-chair d-block mb-1"></i>Mesa
+                </button>
+              </div>
+
+              <div id="panel-srv-envio">
+                <label for="srv-direccion" class="form-label small qv-muted mb-1">Dirección en Durango, Dgo.</label>
+                <input type="text" id="srv-direccion" class="form-control form-control-sm qv-input" placeholder="Calle, número y colonia" />
+              </div>
+
+              <div id="panel-srv-recoger" class="d-none">
+                <label for="srv-hora-recoger" class="form-label small qv-muted mb-1">Hora estimada para recoger</label>
+                <input type="time" id="srv-hora-recoger" value="14:30" class="form-control form-control-sm qv-input" />
+              </div>
+
+              <div id="panel-srv-mesa" class="d-none">
+                <div class="row g-2">
+                  <div class="col-6">
+                    <label for="srv-personas" class="form-label small qv-muted mb-1">Personas</label>
+                    <input type="number" id="srv-personas" min="1" max="25" value="4" class="form-control form-control-sm qv-input" />
+                  </div>
+                  <div class="col-6">
+                    <label for="srv-hora-mesa" class="form-label small qv-muted mb-1">Hora de mesa</label>
+                    <input type="time" id="srv-hora-mesa" value="19:30" class="form-control form-control-sm qv-input" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Carrito Interactivo -->
+            <div id="seccion-carrito" class="qv-panel p-3 p-md-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 text-warning fw-bold mb-0"><i class="fa-solid fa-bag-shopping me-1"></i>Carrito de Compras</h2>
+                <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="vaciarCarrito()">Vaciar</button>
+              </div>
+
+              <div class="mb-2">
+                <label for="cliente-pedido" class="form-label small qv-muted mb-1">Nombre del cliente</label>
+                <input type="text" id="cliente-pedido" class="form-control form-control-sm qv-input" placeholder="Ej. Valeria Soto" />
+              </div>
+
+              <div id="lista-carrito" class="my-3" style="max-height: 310px; overflow-y: auto;"></div>
+
+              <div class="border-top border-secondary border-opacity-25 pt-3 small">
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="qv-muted">Subtotal:</span>
+                  <strong id="cart-subtotal">$0.00 MXN</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="qv-muted">Envío:</span>
+                  <strong id="cart-envio">$0.00 MXN</strong>
+                </div>
+                <div id="cart-aviso-envio" class="mb-2" style="font-size: 0.75rem;"></div>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25 fs-5 fw-bold text-warning">
+                  <span>Total:</span>
+                  <span id="cart-total">$0.00 MXN</span>
+                </div>
+              </div>
+
+              <div id="aviso-carrito" class="mt-2"></div>
+
+              <button type="button" class="btn btn-qv-gold w-100 mt-3 py-2" onclick="registrarPedidoDesdeCarrito()">
+                <i class="fa-solid fa-receipt me-1"></i>Registrar Venta y Ver Ticket
+              </button>
+
+              <button type="button" class="btn btn-qv-wa btn-sm w-100 mt-2 py-2" onclick="enviarPedidoWhatsApp()">
+                <i class="fa-brands fa-whatsapp me-1"></i>Enviar Pedido por WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VISTA 2: PANEL ADMIN DE VENTAS (DÍA/SEMANA), INGRESOS Y TICKET
+         ========================================================= -->
+    <div id="vista-admin" class="container my-4 d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <span class="badge bg-warning text-dark fw-semibold mb-1">ADMINISTRACIÓN · QUINTA DE LA VILLA DGO</span>
+          <h1 class="h2 text-warning fw-bold mb-0">Panel Admin, Ventas e Ingresos</h1>
+          <p class="small qv-muted mb-0">Consulta ventas del día y de la semana, ingresos generados en MXN e imprime tickets.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="filtro-v-dia" class="btn btn-sm btn-qv-gold" onclick="setFiltroVentas('dia')">Ventas del Día</button>
+          <button type="button" id="filtro-v-semana" class="btn btn-sm btn-qv-outline" onclick="setFiltroVentas('semana')">Ventas de la Semana</button>
+          <button type="button" id="filtro-v-todas" class="btn btn-sm btn-qv-outline" onclick="setFiltroVentas('todas')">Todas</button>
+        </div>
+      </div>
+
+      <!-- Tarjetas de Métricas: Día y Semana -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="qv-metric">
+            <div class="small qv-muted">Ventas del Día</div>
+            <div id="metric-ventas-dia" class="fs-3 fw-bold text-warning mt-1">0</div>
+            <div id="metric-fecha-hoy" class="small qv-muted">Hoy</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="qv-metric">
+            <div class="small qv-muted">Ingresos del Día</div>
+            <div id="metric-ingresos-dia" class="fs-4 fw-bold text-warning mt-1">$0.00 MXN</div>
+            <div class="small qv-muted">Cobrado hoy</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="qv-metric">
+            <div class="small qv-muted">Ventas de la Semana</div>
+            <div id="metric-ventas-semana" class="fs-3 fw-bold text-warning mt-1">0</div>
+            <div class="small qv-muted">Últimos 7 días</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="qv-metric">
+            <div class="small qv-muted">Ingresos de la Semana</div>
+            <div id="metric-ingresos-semana" class="fs-4 fw-bold text-warning mt-1">$0.00 MXN</div>
+            <div class="small qv-muted">Acumulado 7 días</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registrar Venta de Prueba al Instante -->
+      <div class="qv-panel p-3 p-md-4 mb-4">
+        <h2 class="h6 text-warning fw-bold mb-3"><i class="fa-solid fa-bolt me-1"></i>Registrar Venta de Prueba al Instante</h2>
+        <form id="form-venta-rapida" onsubmit="registrarVentaRapida(event)" class="row g-2 align-items-end">
+          <div class="col-md-3">
+            <label for="vr-cliente" class="form-label small qv-muted mb-1">Cliente</label>
+            <input type="text" id="vr-cliente" required class="form-control form-control-sm qv-input" value="Cliente Mostrador" />
+          </div>
+          <div class="col-md-3">
+            <label for="vr-platillo" class="form-label small qv-muted mb-1">Platillo o Bebida</label>
+            <select id="vr-platillo" class="form-select form-select-sm qv-input"></select>
+          </div>
+          <div class="col-md-2">
+            <label for="vr-cantidad" class="form-label small qv-muted mb-1">Cantidad</label>
+            <input type="number" id="vr-cantidad" min="1" max="30" value="2" required class="form-control form-control-sm qv-input" />
+          </div>
+          <div class="col-md-2">
+            <label for="vr-servicio" class="form-label small qv-muted mb-1">Modalidad</label>
+            <select id="vr-servicio" class="form-select form-select-sm qv-input">
+              <option value="Envío a domicilio">Envío a domicilio</option>
+              <option value="Recoger en local">Recoger en local</option>
+              <option value="Consumo en mesa">Consumo en mesa</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-sm btn-qv-gold w-100 py-2">
+              <i class="fa-solid fa-plus me-1"></i>Guardar Venta
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <!-- Tabla de Ventas -->
+        <div class="col-lg-7">
+          <div class="qv-panel p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h2 id="titulo-tabla-ventas" class="h6 text-warning fw-bold mb-0">Ventas del Día</h2>
+              <span id="ingresos-rango-actual" class="small text-warning fw-semibold">Ingresos: $0.00 MXN</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-dark table-hover align-middle mb-0 small">
+                <thead>
+                  <tr class="qv-muted">
+                    <th>Folio</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Detalle</th>
+                    <th>Total</th>
+                    <th class="text-end">Ticket</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-ventas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ticket de Compra Imprimible -->
+        <div class="col-lg-5">
+          <div class="qv-panel p-3 p-md-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h6 text-warning fw-bold mb-0"><i class="fa-solid fa-print me-1"></i>Ticket de Compra</h2>
+              <button type="button" class="btn btn-sm btn-qv-gold" onclick="imprimirTicket()">
+                <i class="fa-solid fa-print me-1"></i>Imprimir Ticket
+              </button>
+            </div>
+
+            <div id="qv-area-ticket">
+              <div id="qv-ticket-contenido" class="qv-ticket-papel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="qv-footer pt-4 pb-3 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small qv-muted">
+      <div>
+        <strong class="text-warning">Quinta de la Villa DGO</strong> · Durango, Dgo. · WhatsApp: +52 618 236 0915
+      </div>
+      <div>Precios en Pesos Mexicanos (MXN) · Vista interactiva de prueba</div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const WHATSAPP_NUM = '526182360915';
+    const ENVIO_TARIFA = 35.00;
+    const ENVIO_GRATIS_MINIMO = 350.00;
+    const IMG_FALLBACK = 'https://placehold.co/600x400/121217/d4af37?text=Quinta+de+la+Villa+DGO';
+
+    const CATEGORIAS = ['Todos', 'Hamburguesas', 'Pizzas', 'Parrilla', 'Entradas', 'Bebidas'];
+    const CHIPS_COCINA = ['Sin picante', 'Sin cebolla', 'Término medio', 'Salsa aparte'];
+
+    const MENU = [
+      { id: 1, nombre: 'Agua Fresca del Día (500 ml)', categoria: 'Bebidas', precio: 38.00, imagen: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80', descripcion: 'Bien fría y natural para acompañar tu comida.' },
+      { id: 2, nombre: 'Frappé Moka o Caramelo', categoria: 'Bebidas', precio: 62.00, imagen: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80', descripcion: 'Bebida fría con hielo frappeado y toque dulce.' },
+      { id: 3, nombre: 'Papas Gajo con Dip', categoria: 'Entradas', precio: 65.00, imagen: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80', descripcion: 'Papas doradas y sazonadas con aderezo ranch.' },
+      { id: 4, nombre: 'Malteada Vainilla o Chocolate', categoria: 'Bebidas', precio: 68.00, imagen: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80', descripcion: 'Espesa y cremosa con crema batida.' },
+      { id: 5, nombre: 'Nachos con Queso y Jalapeño', categoria: 'Entradas', precio: 85.00, imagen: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=800&q=80', descripcion: 'Totopos crujientes, queso fundido, frijoles y jalapeño.' },
+      { id: 6, nombre: 'Clásica de la Quinta', categoria: 'Hamburguesas', precio: 95.00, imagen: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80', descripcion: 'Carne sazonada, queso cheddar, lechuga, jitomate y aderezo.' },
+      { id: 7, nombre: 'BBQ Crunch Burger', categoria: 'Hamburguesas', precio: 110.00, imagen: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80', descripcion: 'Aro de cebolla crujiente, queso y salsa BBQ ahumada.' },
+      { id: 8, nombre: 'Pechuga Grill con Verduras', categoria: 'Parrilla', precio: 115.00, imagen: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80', descripcion: 'Asada a las finas hierbas con arroz y verduras.' },
+      { id: 9, nombre: 'Alitas BBQ o Mango Habanero (8 pzas)', categoria: 'Entradas', precio: 115.00, imagen: 'https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=800&q=80', descripcion: '8 piezas con salsa a elegir y aderezo.' },
+      { id: 10, nombre: 'Doble Queso y Tocino', categoria: 'Hamburguesas', precio: 125.00, imagen: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80', descripcion: 'Doble carne, tocino dorado, doble queso y papas.' },
+      { id: 11, nombre: 'Pizza Hawaiana Especial', categoria: 'Pizzas', precio: 130.00, imagen: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80', descripcion: 'Jamón, piña miel, queso mozzarella y orégano.' },
+      { id: 12, nombre: 'Pizza Pepperoni Clásica', categoria: 'Pizzas', precio: 135.00, imagen: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80', descripcion: 'Masa horneada, abundante queso mozzarella y pepperoni.' },
+      { id: 13, nombre: 'Arrachera al Carbón (250g)', categoria: 'Parrilla', precio: 165.00, imagen: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80', descripcion: 'Al carbón con papas doradas y cebollitas asadas.' },
+      { id: 14, nombre: 'Ribeye de la Casa (300g)', categoria: 'Parrilla', precio: 210.00, imagen: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80', descripcion: 'Corte suave con elote mantequilla y ensalada.' }
+    ];
+
+    function fechaLocalISO(offsetDias = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDias);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const dia = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${dia}`;
+    }
+
+    function horaLocalActual() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    const HOY_STR = fechaLocalISO(0);
+
+    let categoriaActiva = 'Todos';
+    let servicioActivo = 'envio';
+    let carrito = [];
+    let filtroVentas = 'dia';
+
+    let ventas = [
+      {
+        id: 1001,
+        fecha: `${HOY_STR} 12:15`,
+        cliente: 'Carlos Mendoza',
+        servicio: 'Envío a domicilio',
+        envio: 35.00,
+        items: [
+          { nombre: 'Clásica de la Quinta', cantidad: 2, precio: 95.00, nota: 'Sin cebolla' },
+          { nombre: 'Agua Fresca del Día (500 ml)', cantidad: 2, precio: 38.00, nota: '' }
+        ]
+      },
+      {
+        id: 1002,
+        fecha: `${HOY_STR} 13:05`,
+        cliente: 'Sofía Herrera',
+        servicio: 'Envío a domicilio',
+        envio: 0.00,
+        items: [
+          { nombre: 'Arrachera al Carbón (250g)', cantidad: 2, precio: 165.00, nota: 'Término medio' },
+          { nombre: 'Frappé Moka o Caramelo', cantidad: 1, precio: 62.00, nota: '' }
+        ]
+      },
+      {
+        id: 1003,
+        fecha: `${fechaLocalISO(-2)} 19:20`,
+        cliente: 'Diego Ramírez',
+        servicio: 'Consumo en mesa',
+        envio: 0.00,
+        items: [
+          { nombre: 'Doble Queso y Tocino', cantidad: 3, precio: 125.00, nota: 'Salsa aparte' }
+        ]
+      },
+      {
+        id: 1004,
+        fecha: `${fechaLocalISO(-5)} 15:40`,
+        cliente: 'Ana Torres',
+        servicio: 'Recoger en local',
+        envio: 0.00,
+        items: [
+          { nombre: 'Pizza Pepperoni Clásica', cantidad: 2, precio: 135.00, nota: '' },
+          { nombre: 'Papas Gajo con Dip', cantidad: 1, precio: 65.00, nota: 'Sin picante' }
+        ]
+      }
+    ];
+
+    let ticketActualId = 1002;
+
+    function fmtMXN(valor) {
+      return '$' + (Number(valor) || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
+    }
+
+    function esc(txt) {
+      return String(txt || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function avisar(msg) {
+      const toastEl = document.getElementById('qvToast');
+      const msgEl = document.getElementById('qvToastMsg');
+      if (!toastEl || !msgEl || typeof bootstrap === 'undefined') return;
+      msgEl.textContent = msg;
+      bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 2300 }).show();
+    }
+
+    function cambiarVista(vista, e) {
+      if (e) e.preventDefault();
+      const esTienda = vista === 'tienda';
+      document.getElementById('vista-tienda').classList.toggle('d-none', !esTienda);
+      document.getElementById('vista-admin').classList.toggle('d-none', esTienda);
+      document.getElementById('tab-tienda').classList.toggle('active', esTienda);
+      document.getElementById('tab-admin').classList.toggle('active', !esTienda);
+      if (!esTienda) {
+        renderAdminTodo();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function irAMenu() {
+      document.getElementById('seccion-menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function irACarrito() {
+      document.getElementById('seccion-carrito')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ---------------- MENÚ Y CARRITO ---------------- */
+    function renderFiltrosCat() {
+      const cont = document.getElementById('filtros-cat');
+      cont.innerHTML = CATEGORIAS.map(cat => {
+        const cls = cat === categoriaActiva ? 'btn-qv-gold' : 'btn-qv-outline';
+        return `<button type="button" class="btn btn-sm ${cls}" onclick="setCategoria('${esc(cat)}')">${esc(cat)}</button>`;
+      }).join('');
+    }
+
+    function setCategoria(cat) {
+      categoriaActiva = cat;
+      renderFiltrosCat();
+      renderMenu();
+    }
+
+    function ponerChip(inputId, chip) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const actual = inp.value.trim();
+      if (!actual) {
+        inp.value = chip;
+      } else {
+        const partes = actual.split(',').map(s => s.trim().toLowerCase());
+        if (!partes.includes(chip.toLowerCase())) {
+          inp.value = actual + ', ' + chip;
+        }
+      }
+      inp.focus();
+    }
+
+    function renderMenu() {
+      const q = (document.getElementById('buscar-platillo')?.value || '').trim().toLowerCase();
+      const lista = MENU.filter(p => {
+        const okCat = categoriaActiva === 'Todos' || p.categoria === categoriaActiva;
+        const okTxt = !q || p.nombre.toLowerCase().includes(q) || p.descripcion.toLowerCase().includes(q) || p.categoria.toLowerCase().includes(q);
+        return okCat && okTxt;
+      });
+
+      document.getElementById('conteo-menu').textContent = `${lista.length} de ${MENU.length} platillos`;
+      const aviso = document.getElementById('aviso-sin-menu');
+      const grid = document.getElementById('grid-menu');
+
+      if (!lista.length) {
+        aviso.classList.remove('d-none');
+        grid.innerHTML = '';
+        return;
+      }
+
+      aviso.classList.add('d-none');
+      grid.innerHTML = lista.map(p => {
+        const notaId = `nota-menu-${p.id}`;
+        const chips = CHIPS_COCINA.map(c =>
+          `<button type="button" class="qv-chip" onclick="ponerChip('${notaId}', '${esc(c)}')">+ ${esc(c)}</button>`
+        ).join('');
+
+        return `
+          <div class="col-sm-6">
+            <article class="qv-prod-card">
+              <img src="${esc(p.imagen)}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}';" alt="${esc(p.nombre)}" class="qv-prod-img" />
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge bg-warning text-dark">${esc(p.categoria)}</span>
+                  <span class="qv-price">${fmtMXN(p.precio)}</span>
+                </div>
+                <h3 class="h6 fw-bold text-white mb-1">${esc(p.nombre)}</h3>
+                <p class="small qv-muted mb-3">${esc(p.descripcion)}</p>
+
+                <div class="mt-auto">
+                  <label for="${notaId}" class="form-label mb-1 qv-muted" style="font-size: 0.72rem;">Notas para cocina</label>
+                  <div class="d-flex flex-wrap gap-1 mb-2">${chips}</div>
+                  <input type="text" id="${notaId}" maxlength="100" class="form-control form-control-sm qv-input mb-2" placeholder="Ej. Sin picante, término medio..." />
+                  <button type="button" class="btn btn-sm btn-qv-gold w-100 py-2" onclick="agregarDesdeMenu(${p.id})">
+                    <i class="fa-solid fa-plus me-1"></i>Agregar al Carrito
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function agregarDesdeMenu(id) {
+      const inp = document.getElementById(`nota-menu-${id}`);
+      const nota = inp ? inp.value.trim() : '';
+      agregarAlCarrito(id, 1, nota);
+      if (inp) inp.value = '';
+    }
+
+    function agregarAlCarrito(id, cantidad = 1, nota = '') {
+      const prod = MENU.find(x => x.id === id);
+      if (!prod) return;
+      const notaLimpia = String(nota || '').trim();
+      const clave = `${id}::${notaLimpia.toLowerCase()}`;
+
+      const existente = carrito.find(item => item.clave === clave);
+      if (existente) {
+        existente.cantidad += Number(cantidad) || 1;
+      } else {
+        carrito.push({
+          clave,
+          id: prod.id,
+          nombre: prod.nombre,
+          precio: prod.precio,
+          cantidad: Number(cantidad) || 1,
+          nota: notaLimpia
+        });
+      }
+
+      document.getElementById('aviso-carrito').innerHTML = '';
+      renderCarrito();
+      avisar(`Agregado: ${prod.nombre}`);
+    }
+
+    function cambiarCantCarrito(clave, delta) {
+      const idx = carrito.findIndex(x => x.clave === clave);
+      if (idx === -1) return;
+      carrito[idx].cantidad += delta;
+      if (carrito[idx].cantidad <= 0) {
+        carrito.splice(idx, 1);
+      }
+      renderCarrito();
+    }
+
+    function quitarItemCarrito(clave) {
+      carrito = carrito.filter(x => x.clave !== clave);
+      renderCarrito();
+    }
+
+    function vaciarCarrito() {
+      carrito = [];
+      renderCarrito();
+      avisar('Carrito vaciado');
+    }
+
+    function setServicio(tipo) {
+      servicioActivo = tipo;
+      document.getElementById('btn-srv-envio').classList.toggle('active', tipo === 'envio');
+      document.getElementById('btn-srv-recoger').classList.toggle('active', tipo === 'recoger');
+      document.getElementById('btn-srv-mesa').classList.toggle('active', tipo === 'mesa');
+
+      document.getElementById('panel-srv-envio').classList.toggle('d-none', tipo !== 'envio');
+      document.getElementById('panel-srv-recoger').classList.toggle('d-none', tipo !== 'recoger');
+      document.getElementById('panel-srv-mesa').classList.toggle('d-none', tipo !== 'mesa');
+      renderCarrito();
+    }
+
+    function calcularTotales() {
+      let subtotal = 0;
+      let unidades = 0;
+      for (const item of carrito) {
+        subtotal += item.precio * item.cantidad;
+        unidades += item.cantidad;
+      }
+      let envio = 0;
+      if (subtotal > 0 && servicioActivo === 'envio') {
+        envio = subtotal >= ENVIO_GRATIS_MINIMO ? 0 : ENVIO_TARIFA;
+      }
+      const total = subtotal + envio;
+      return { subtotal, unidades, envio, total };
+    }
+
+    function renderCarrito() {
+      const { subtotal, unidades, envio, total } = calcularTotales();
+      document.getElementById('nav-cart-count').textContent = unidades;
+      document.getElementById('nav-cart-total').textContent = fmtMXN(total);
+
+      const cont = document.getElementById('lista-carrito');
+      if (!carrito.length) {
+        cont.innerHTML = '<div class="text-center py-3 qv-muted small">Tu carrito está vacío. Agrega algún platillo o bebida.</div>';
+      } else {
+        cont.innerHTML = carrito.map(item => {
+          const sub = item.precio * item.cantidad;
+          return `
+            <div class="p-2 mb-2 rounded bg-dark border border-secondary border-opacity-25 small">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <div class="fw-semibold text-white">${esc(item.nombre)}</div>
+                  ${item.nota ? `<div class="text-warning" style="font-size: 0.72rem;"><i class="fa-solid fa-note-sticky me-1"></i>${esc(item.nota)}</div>` : ''}
+                  <div class="qv-muted">${fmtMXN(item.precio)} c/u · <strong class="text-warning">${fmtMXN(sub)}</strong></div>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="quitarItemCarrito('${esc(item.clave)}')" aria-label="Eliminar">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+              <div class="d-flex align-items-center gap-2 mt-2">
+                <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" onclick="cambiarCantCarrito('${esc(item.clave)}', -1)">-</button>
+                <span class="fw-semibold px-1">${item.cantidad}</span>
+                <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" onclick="cambiarCantCarrito('${esc(item.clave)}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('cart-subtotal').textContent = fmtMXN(subtotal);
+      document.getElementById('cart-envio').textContent = servicioActivo === 'envio' && subtotal > 0
+        ? (envio === 0 ? 'GRATIS' : fmtMXN(envio))
+        : '$0.00 MXN';
+      document.getElementById('cart-total').textContent = fmtMXN(total);
+
+      const avisoEnv = document.getElementById('cart-aviso-envio');
+      if (subtotal === 0 || servicioActivo !== 'envio') {
+        avisoEnv.textContent = '';
+      } else if (envio === 0) {
+        avisoEnv.className = 'text-success mb-2';
+        avisoEnv.textContent = 'Envío gratis aplicado (compra desde $350.00 MXN).';
+      } else {
+        avisoEnv.className = 'qv-muted mb-2';
+        avisoEnv.textContent = `Agrega ${fmtMXN(ENVIO_GRATIS_MINIMO - subtotal)} más para envío gratis (tarifa actual: $35.00 MXN).`;
+      }
+    }
+
+    function obtenerTextoServicio() {
+      if (servicioActivo === 'recoger') {
+        const hora = document.getElementById('srv-hora-recoger')?.value || 'Por confirmar';
+        return `Recoger en local (${hora})`;
+      }
+      if (servicioActivo === 'mesa') {
+        const pers = document.getElementById('srv-personas')?.value || '4';
+        const hora = document.getElementById('srv-hora-mesa')?.value || 'Por confirmar';
+        return `Mesa (${pers} pers., ${hora})`;
+      }
+      const dir = (document.getElementById('srv-direccion')?.value || '').trim();
+      return dir ? `Envío: ${dir}` : 'Envío a domicilio';
+    }
+
+    function registrarPedidoDesdeCarrito() {
+      const aviso = document.getElementById('aviso-carrito');
+      if (!carrito.length) {
+        aviso.innerHTML = '<div class="alert alert-warning py-2 small mb-0">Agrega al menos un platillo al carrito.</div>';
+        return;
+      }
+
+      const cliente = (document.getElementById('cliente-pedido')?.value || '').trim() || 'Cliente Mostrador';
+      const { envio } = calcularTotales();
+      const nuevoId = Math.max(1000, ...ventas.map(v => v.id)) + 1;
+
+      const nuevaVenta = {
+        id: nuevoId,
+        fecha: `${HOY_STR} ${horaLocalActual()}`,
+        cliente,
+        servicio: obtenerTextoServicio(),
+        envio,
+        items: carrito.map(i => ({
+          nombre: i.nombre,
+          cantidad: i.cantidad,
+          precio: i.precio,
+          nota: i.nota
+        }))
+      };
+
+      ventas.unshift(nuevaVenta);
+      ticketActualId = nuevoId;
+      filtroVentas = 'dia';
+      carrito = [];
+      renderCarrito();
+
+      aviso.innerHTML = `
+        <div class="alert alert-success py-2 small mb-0">
+          Venta <strong>#${nuevoId}</strong> registrada.
+          <button type="button" class="btn btn-link btn-sm p-0 ms-1 fw-bold text-dark" onclick="cambiarVista('admin')">Ver Ticket</button>
+        </div>
+      `;
+      avisar(`Venta #${nuevoId} registrada en el Panel Admin`);
+    }
+
+    function enviarPedidoWhatsApp() {
+      const aviso = document.getElementById('aviso-carrito');
+      if (!carrito.length) {
+        aviso.innerHTML = '<div class="alert alert-warning py-2 small mb-0">Agrega al menos un platillo antes de enviar por WhatsApp.</div>';
+        return;
+      }
+
+      const cliente = (document.getElementById('cliente-pedido')?.value || '').trim();
+      const { subtotal, envio, total } = calcularTotales();
+      const lineas = ['Hola Quinta de la Villa DGO, quiero hacer este pedido:'];
+      if (cliente) lineas.push(`Cliente: ${cliente}`);
+      lineas.push(`Modalidad: ${obtenerTextoServicio()}`);
+
+      for (const item of carrito) {
+        let linea = `- ${item.cantidad}x ${item.nombre} (${fmtMXN(item.precio * item.cantidad)})`;
+        if (item.nota) linea += ` [Nota: ${item.nota}]`;
+        lineas.push(linea);
+      }
+
+      lineas.push(`Subtotal: ${fmtMXN(subtotal)}`);
+      lineas.push(`Envío: ${envio === 0 ? 'Gratis / $0.00 MXN' : fmtMXN(envio)}`);
+      lineas.push(`Total: ${fmtMXN(total)}`);
+
+      const url = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(lineas.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      aviso.innerHTML = '<div class="alert alert-success py-2 small mb-0">WhatsApp abierto con tu pedido en MXN.</div>';
+    }
+
+    /* ---------------- PANEL ADMIN Y TICKET ---------------- */
+    function totalDeVenta(v) {
+      const sub = (v.items || []).reduce((acc, it) => acc + (Number(it.precio) || 0) * (Number(it.cantidad) || 0), 0);
+      return sub + (Number(v.envio) || 0);
+    }
+
+    function setFiltroVentas(filtro) {
+      filtroVentas = filtro;
+      document.getElementById('filtro-v-dia').className = 'btn btn-sm ' + (filtro === 'dia' ? 'btn-qv-gold' : 'btn-qv-outline');
+      document.getElementById('filtro-v-semana').className = 'btn btn-sm ' + (filtro === 'semana' ? 'btn-qv-gold' : 'btn-qv-outline');
+      document.getElementById('filtro-v-todas').className = 'btn btn-sm ' + (filtro === 'todas' ? 'btn-qv-gold' : 'btn-qv-outline');
+      renderTablaVentas();
+    }
+
+    function obtenerVentasFiltradas() {
+      const hace7 = fechaLocalISO(-7);
+      if (filtroVentas === 'dia') {
+        return ventas.filter(v => v.fecha.startsWith(HOY_STR));
+      }
+      if (filtroVentas === 'semana') {
+        return ventas.filter(v => v.fecha.slice(0, 10) >= hace7);
+      }
+      return ventas;
+    }
+
+    function renderMetricasAdmin() {
+      const hace7 = fechaLocalISO(-7);
+      const delDia = ventas.filter(v => v.fecha.startsWith(HOY_STR));
+      const deSemana = ventas.filter(v => v.fecha.slice(0, 10) >= hace7);
+
+      const ingDia = delDia.reduce((sum, v) => sum + totalDeVenta(v), 0);
+      const ingSem = deSemana.reduce((sum, v) => sum + totalDeVenta(v), 0);
+
+      document.getElementById('metric-fecha-hoy').textContent = `Fecha: ${HOY_STR}`;
+      document.getElementById('metric-ventas-dia').textContent = delDia.length;
+      document.getElementById('metric-ingresos-dia').textContent = fmtMXN(ingDia);
+      document.getElementById('metric-ventas-semana').textContent = deSemana.length;
+      document.getElementById('metric-ingresos-semana').textContent = fmtMXN(ingSem);
+    }
+
+    function renderTablaVentas() {
+      const lista = obtenerVentasFiltradas();
+      const tituloMap = {
+        dia: `Ventas del Día (${HOY_STR})`,
+        semana: 'Ventas de la Semana (Últimos 7 días)',
+        todas: 'Todas las Ventas Registradas'
+      };
+      document.getElementById('titulo-tabla-ventas').textContent = tituloMap[filtroVentas];
+      const sumaRango = lista.reduce((sum, v) => sum + totalDeVenta(v), 0);
+      document.getElementById('ingresos-rango-actual').textContent = `Ingresos: ${fmtMXN(sumaRango)}`;
+
+      const tbody = document.getElementById('tbody-ventas');
+      if (!lista.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center qv-muted py-4">No hay ventas en este periodo.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = lista.map(v => {
+        const resumen = (v.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(', ');
+        return `
+          <tr>
+            <td class="fw-bold text-warning">#${v.id}</td>
+            <td>${esc(v.fecha)}</td>
+            <td>${esc(v.cliente)}</td>
+            <td class="qv-muted">${esc(resumen)}</td>
+            <td class="fw-bold text-warning">${fmtMXN(totalDeVenta(v))}</td>
+            <td class="text-end">
+              <button type="button" class="btn btn-sm btn-qv-outline py-0 px-2" onclick="seleccionarTicket(${v.id})">Ticket</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function seleccionarTicket(id) {
+      ticketActualId = id;
+      renderTicket();
+      avisar(`Ticket #${id} cargado`);
+    }
+
+    function renderTicket() {
+      const v = ventas.find(x => x.id === ticketActualId) || ventas[0];
+      const cont = document.getElementById('qv-ticket-contenido');
+      if (!v) {
+        cont.innerHTML = '<div class="text-center small">Sin ventas registradas.</div>';
+        return;
+      }
+
+      const sub = (v.items || []).reduce((acc, it) => acc + (Number(it.precio) || 0) * (Number(it.cantidad) || 0), 0);
+      const envio = Number(v.envio) || 0;
+      const tot = sub + envio;
+
+      const filasHtml = (v.items || []).map(it => `
+        <div class="d-flex justify-content-between small mb-1">
+          <span>${it.cantidad} x ${esc(it.nombre)}${it.nota ? ` (${esc(it.nota)})` : ''}</span>
+          <span>${fmtMXN(it.cantidad * it.precio)}</span>
+        </div>
+      `).join('');
+
+      cont.innerHTML = `
+        <div class="text-center border-bottom border-dark pb-2 mb-2">
+          <div class="fw-bold fs-6">QUINTA DE LA VILLA DGO</div>
+          <div class="small">Durango, Dgo. · Tel/WA: +52 618 236 0915</div>
+          <div class="small fw-bold mt-1">TICKET DE COMPRA · FOLIO #${v.id}</div>
+        </div>
+        <div class="small mb-2">
+          <div><strong>Fecha:</strong> ${esc(v.fecha)}</div>
+          <div><strong>Cliente:</strong> ${esc(v.cliente)}</div>
+          <div><strong>Servicio:</strong> ${esc(v.servicio || 'Mostrador')}</div>
+        </div>
+        <div class="border-top border-bottom border-dark py-2 mb-2">
+          ${filasHtml}
+        </div>
+        <div class="small">
+          <div class="d-flex justify-content-between"><span>Subtotal:</span><span>${fmtMXN(sub)}</span></div>
+          <div class="d-flex justify-content-between"><span>Envío:</span><span>${envio === 0 ? 'Gratis / $0.00 MXN' : fmtMXN(envio)}</span></div>
+          <div class="d-flex justify-content-between fw-bold fs-6 mt-2 pt-1 border-top border-dark"><span>TOTAL:</span><span>${fmtMXN(tot)}</span></div>
+        </div>
+        <div class="text-center small mt-3 pt-2 border-top border-dark">
+          ¡Gracias por su preferencia!
+        </div>
+      `;
+    }
+
+    function imprimirTicket() {
+      renderTicket();
+      window.print();
+    }
+
+    function registrarVentaRapida(e) {
+      e.preventDefault();
+      const cliente = (document.getElementById('vr-cliente')?.value || '').trim() || 'Cliente Mostrador';
+      const prodId = Number(document.getElementById('vr-platillo')?.value || 6);
+      const prod = MENU.find(x => x.id === prodId) || MENU[5];
+      const cantidad = Math.max(1, parseInt(document.getElementById('vr-cantidad')?.value, 10) || 1);
+      const servicio = document.getElementById('vr-servicio')?.value || 'Envío a domicilio';
+
+      const sub = prod.precio * cantidad;
+      const envio = servicio === 'Envío a domicilio' ? (sub >= ENVIO_GRATIS_MINIMO ? 0 : ENVIO_TARIFA) : 0;
+      const nuevoId = Math.max(1000, ...ventas.map(v => v.id)) + 1;
+
+      ventas.unshift({
+        id: nuevoId,
+        fecha: `${HOY_STR} ${horaLocalActual()}`,
+        cliente,
+        servicio,
+        envio,
+        items: [{ nombre: prod.nombre, cantidad, precio: prod.precio, nota: '' }]
+      });
+
+      ticketActualId = nuevoId;
+      filtroVentas = 'dia';
+      setFiltroVentas('dia');
+      renderMetricasAdmin();
+      renderTicket();
+      avisar(`Venta rápida #${nuevoId} agregada`);
+    }
+
+    function llenarSelectVentaRapida() {
+      const sel = document.getElementById('vr-platillo');
+      if (!sel) return;
+      sel.innerHTML = MENU.map(p => `<option value="${p.id}">${esc(p.nombre)} (${fmtMXN(p.precio)})</option>`).join('');
+      sel.value = '6';
+    }
+
+    function renderAdminTodo() {
+      renderMetricasAdmin();
+      renderTablaVentas();
+      renderTicket();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFiltrosCat();
+      renderMenu();
+      renderCarrito();
+      llenarSelectVentaRapida();
+      renderAdminTodo();
+    });
+  </script>
+</body>
+</html>
